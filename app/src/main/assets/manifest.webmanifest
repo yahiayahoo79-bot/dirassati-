@@ -1,0 +1,13 @@
+{
+  "name": "دراستي | رفيق طالب البكالوريا",
+  "short_name": "دراستي",
+  "description": "تطبيق جزائري لتنظيم مراجعة البكالوريا وحساب المعدل والتدرب.",
+  "lang": "ar-DZ",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F7F4",
+  "theme_color": "#006233",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

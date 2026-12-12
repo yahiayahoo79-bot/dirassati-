@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#006233">
+<meta name="description" content="دراستي: رفيق طالب البكالوريا في الجزائر لتنظيم المراجعة وحساب المعدل والتدرب.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>دراستي | رفيق طالب البكالوريا</title>
+<meta name="claude:search" content="تطبيق ويب لطلاب البكالوريا في الجزائر بألوان العلم الأخضر والأحمر. فيه عدّاد تنازلي لموعد الامتحان، ومخطط مراجعة أسبوعي بتذكيرات، ومؤقت دراسة بنظام بومودورو مع سجل ساعات وسلسلة أيام، وتمارين بتصحيح فوري وإحصائيات، ومكتبة روابط مواضيع البكالوريا من المصادر الرسمية. يشبه تطبيقات التنظيم والدراسة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F7F4;--card:#fff;--ink:#12261B;--mut:#587063;--line:#D6E2DA;--g:#006233;--ong:#fff;--r:#D21034;--soft:#E3F2E9;--bad:#B3261E;--ok:#1B7F46;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1A12;--card:#12271B;--ink:#EAF5EE;--mut:#9DB8A8;--line:#1F3D2D;--g:#2FB574;--ong:#06120B;--r:#FF6B81;--soft:#173626;--bad:#FF8A80;--ok:#5FD393}}
+:root[data-theme="dark"]{--bg:#0B1A12;--card:#12271B;--ink:#EAF5EE;--mut:#9DB8A8;--line:#1F3D2D;--g:#2FB574;--ong:#06120B;--r:#FF6B81;--soft:#173626;--bad:#FF8A80;--ok:#5FD393}
+body.focus{--bg:#06120B;--card:#0E2217;--ink:#EAF5EE;--mut:#9DB8A8;--line:#1D3A2B;--g:#2FB574;--ong:#06120B;--soft:#173626}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Cairo,Tahoma,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+.top{background:var(--g);color:var(--ong);padding:10px 14px 0}
+.top .in{max-width:720px;margin:0 auto}
+.logo{font-weight:900;font-size:1.3rem}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--r);margin-inline-start:6px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:6px}
+nav button{flex:none;font:inherit;font-weight:600;border:0;background:none;color:var(--ong);opacity:.75;padding:8px 14px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-pressed=true]{opacity:1;border-bottom-color:var(--ong)}
+body.focus .top{display:none}
+h2{font-size:1.15rem;margin:0 0 8px}
+h3{margin:0;font-size:1.05rem}
+.mut,small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hero{background:var(--g);color:var(--ong);border-radius:20px;padding:22px;text-align:center;margin-bottom:12px}
+.hero b{display:block;font-size:3.6rem;line-height:1.1;font-weight:900}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st3 .card{margin:0;text-align:center;padding:10px}
+.st3 b{display:block;font-size:1.25rem}
+.bar{height:10px;background:var(--line);border-radius:5px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 2px}
+input,select{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:12px;background:var(--g);color:var(--ong);cursor:pointer;margin-top:10px}
+.btn.r{background:var(--r);color:#fff}
+.btn.o{background:none;color:var(--g);border:1.5px solid var(--g)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--g);color:var(--ong);border-color:var(--g);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.x{font:inherit;font-size:.85rem;border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer}
+.done span{text-decoration:line-through;color:var(--mut)}
+.err{color:var(--bad);margin-inline-start:8px;font-size:.9rem}
+.tm{font-size:4.5rem;font-weight:900;text-align:center;line-height:1.1;direction:ltr}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:11px 14px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fb{border-radius:12px;padding:10px 14px;margin-top:10px}
+.fb.ok{background:var(--soft);color:var(--ok)}.fb.no{background:var(--soft);color:var(--bad)}
+.fb p{margin:4px 0 0;color:var(--ink)}
+.lk{color:var(--g);font-weight:600}
+#toast{position:fixed;left:12px;right:12px;bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:none}
+#toast div{background:var(--r);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+#toast button{font:inherit;border:0;background:none;color:#fff;text-decoration:underline;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="logo">دراستي<i></i></div><nav id="nav" aria-label="التنقل"></nav></div></header>
+<main class="wrap" id="app"></main>
+<div id="toast" role="status"><div><span id="tt"></span><button data-a="tclose">إغلاق</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ضع بيانات مشروع Supabase هنا بعد إنشائه
+const SUPABASE_URL = "ضع_رابط_مشروعك_هنا";
+const SUPABASE_ANON_KEY = "ضع_مفتاح_النشر_anon_هنا";
+let supabaseClient = null;
+let currentUser = null;
+let cloudTimer = null;
+try {
+  if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("ضع_")) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (e) { console.error("Supabase initialization:", e); }
+
+const K="darasti-web-v1";
+const STR=["علوم تجريبية","رياضيات","تقني رياضي","تسيير واقتصاد","آداب وفلسفة","لغات أجنبية"];
+// مواد امتحان البكالوريا بحسب الشعبة. التربية البدنية مدرجة بمعامل 1؛ الأمازيغية اختيارية بمعامل 2.
+const SUBJECTS={
+  "علوم تجريبية":["علوم الطبيعة والحياة","العلوم الفيزيائية","الرياضيات","اللغة العربية وآدابها","اللغة الفرنسية","اللغة الإنجليزية","العلوم الإسلامية","التاريخ والجغرافيا","الفلسفة","التربية البدنية"],
+  "رياضيات":["الرياضيات","العلوم الفيزيائية","علوم الطبيعة والحياة","اللغة العربية وآدابها","اللغة الفرنسية","اللغة الإنجليزية","العلوم الإسلامية","التاريخ والجغرافيا","الفلسفة","التربية البدنية"],
+  "تقني رياضي":["الرياضيات","العلوم الفيزيائية","اللغة العربية وآدابها","اللغة الفرنسية","اللغة الإنجليزية","العلوم الإسلامية","التاريخ والجغرافيا","الفلسفة","التربية البدنية"],
+  "تسيير واقتصاد":["التسيير المالي والمحاسبي","الاقتصاد والمناجمنت","القانون","الرياضيات","التاريخ والجغرافيا","الفلسفة","اللغة العربية وآدابها","اللغة الفرنسية","اللغة الإنجليزية","العلوم الإسلامية","التربية البدنية"],
+  "آداب وفلسفة":["اللغة العربية وآدابها","الفلسفة","التاريخ والجغرافيا","اللغة الفرنسية","اللغة الإنجليزية","الرياضيات","العلوم الإسلامية","التربية البدنية"],
+  "لغات أجنبية":["اللغة العربية وآدابها","اللغة الفرنسية","اللغة الإنجليزية","اللغة الأجنبية الثالثة","الفلسفة","التاريخ والجغرافيا","الرياضيات","العلوم الإسلامية","التربية البدنية"]
+};
+const TECH_OPTIONS=["هندسة كهربائية","هندسة ميكانيكية","هندسة مدنية","هندسة الطرائق"];
+const LANG_OPTIONS=["الألمانية","الإسبانية","الإيطالية"];
+// معاملات البكالوريا وفق جداول القرار 186 المعمول بها لدورة 2027.
+const COEFFICIENTS={
+  "علوم تجريبية":{"علوم الطبيعة والحياة":6,"العلوم الفيزيائية":5,"الرياضيات":5,"اللغة العربية وآدابها":3,"اللغة الفرنسية":2,"اللغة الإنجليزية":2,"العلوم الإسلامية":2,"التاريخ والجغرافيا":2,"الفلسفة":2,"التربية البدنية":1},
+  "رياضيات":{"الرياضيات":7,"العلوم الفيزيائية":6,"علوم الطبيعة والحياة":2,"اللغة العربية وآدابها":3,"اللغة الفرنسية":2,"اللغة الإنجليزية":2,"العلوم الإسلامية":2,"التاريخ والجغرافيا":2,"الفلسفة":2,"التربية البدنية":1},
+  "تقني رياضي":{"الرياضيات":6,"العلوم الفيزيائية":6,"هندسة كهربائية":7,"هندسة ميكانيكية":7,"هندسة مدنية":7,"هندسة الطرائق":7,"اللغة العربية وآدابها":2,"اللغة الفرنسية":2,"اللغة الإنجليزية":2,"العلوم الإسلامية":2,"التاريخ والجغرافيا":2,"الفلسفة":2,"التربية البدنية":1},
+  "تسيير واقتصاد":{"التسيير المالي والمحاسبي":6,"التسيير المحاسبي والمالي":6,"الاقتصاد والمناجمنت":5,"الرياضيات":5,"التاريخ والجغرافيا":4,"اللغة العربية وآدابها":3,"القانون":2,"الفلسفة":2,"اللغة الفرنسية":2,"اللغة الإنجليزية":2,"العلوم الإسلامية":2,"التربية البدنية":1},
+  "آداب وفلسفة":{"اللغة العربية وآدابها":6,"الفلسفة":6,"التاريخ والجغرافيا":4,"اللغة الفرنسية":3,"اللغة الإنجليزية":3,"الرياضيات":2,"العلوم الإسلامية":2,"التربية البدنية":1},
+  "لغات أجنبية":{"اللغة العربية وآدابها":5,"اللغة الفرنسية":5,"اللغة الإنجليزية":5,"اللغة الألمانية":4,"اللغة الإسبانية":4,"اللغة الإيطالية":4,"اللغة الأجنبية الثالثة":4,"التاريخ والجغرافيا":2,"الفلسفة":2,"الرياضيات":2,"العلوم الإسلامية":2,"التربية البدنية":1}
+};
+function coefficientFor(subject){const st=S.prof?.st||selSt||STR[0];return COEFFICIENTS[st]?.[subject]??null;}
+function subjectOptionLabel(subject){const c=coefficientFor(subject);return c===null?subject:`${subject} — معامل ${c}`;}
+function coefficientTable(){const st=S.prof?.st||selSt||STR[0];return `<div class="card"><h2>معاملات مواد شعبة ${esc(st)}</h2><div class="rows">${subjectsForCurrentStream().map(x=>`<div class="row"><span>${esc(x)}</span><b>×${coefficientFor(x)??"—"}</b></div>`).join("")}</div><div class="row"><b>مجموع المعاملات</b><b>${subjectsForCurrentStream().reduce((n,x)=>n+(coefficientFor(x)||0),0)}</b></div><small>التربية البدنية بمعامل 1. الأمازيغية اختيارية بمعامل 2 لمن اختارها. راجع كشف نقاطك إذا كانت لديك حالة إعفاء أو مادة اختيارية.</small></div>`;}
+function subjectsForCurrentStream(){
+  const st=S.prof?.st||selSt||STR[0];
+  let list=[...(SUBJECTS[st]||SUBJECTS[STR[0]])];
+  if(st==="تقني رياضي") list.push(S.prof?.tech||TECH_OPTIONS[0]);
+  if(st==="لغات أجنبية") list=list.map(x=>x==="اللغة الأجنبية الثالثة"?"اللغة "+(S.prof?.foreignLang||LANG_OPTIONS[0]):x);
+  return list;
+}
+const durationChoices=Array.from({length:20},(_,i)=>(i+1)*30);
+const durationLabel=m=>m<60?m+" دقيقة":(m%60===0?(m/60)+" ساعة":Math.floor(m/60)+" ساعة و"+(m%60)+" دقيقة");
+const durationOptions=()=>durationChoices.map(m=>`<option value="${m}"${m===T.w?" selected":""}>${durationLabel(m)}</option>`).join("");
+const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const TABS=[["h","الرئيسية"],["p","المخطط"],["t","المؤقت"],["m","معدل البكالوريا"],["x","التمارين"],["e","المواضيع"]];
+const OFF=[["bac.onec.dz","https://bac.onec.dz","تسجيلات البكالوريا والاستدعاءات والنتائج"],["onec.dz","https://onec.dz","الموقع الرسمي للديوان الوطني للامتحانات والمسابقات"],["education.gov.dz","https://education.gov.dz","موقع وزارة التربية الوطنية"]];
+// تمارين توضيحية. يُضاف البنك الكامل بعد مراجعة الأساتذة.
+const Q=[
+{s:"رياضيات",t:"mcq",q:"مشتقة الدالة f(x) = x³ هي:",o:["3x²","x²","3x","x⁴/4"],a:0,e:"قاعدة الاشتقاق: (xⁿ)′ = n·xⁿ⁻¹، فمشتقة x³ هي 3x²."},
+{s:"رياضيات",t:"short",q:"ما قيمة نهاية sin(x)/x عندما يؤول x إلى 0؟ (اكتب رقماً)",a:["1"],e:"هذه نهاية شهيرة، وقيمتها 1."},
+{s:"رياضيات",t:"tf",q:"المساواة (a + b)² = a² + b² صحيحة دائماً.",a:0,e:"الصحيح: (a + b)² = a² + 2ab + b²."},
+{s:"رياضيات",t:"mcq",q:"الدالة الأصلية للدالة 2x هي:",o:["x² + C","2x² + C","x + C","2 + C"],a:0,e:"مشتقة x² هي 2x، فالدوال الأصلية لـ 2x هي x² + C."},
+{s:"رياضيات",t:"tf",q:"ln(e) = 1",a:1,e:"اللوغاريتم النيبيري للعدد e يساوي 1."},
+{s:"فيزياء",t:"mcq",q:"وحدة القوة في الجملة الدولية للوحدات:",o:["الجول","النيوتن","الواط","الباسكال"],a:1,e:"القوة تُقاس بالنيوتن (N)."},
+{s:"فيزياء",t:"short",q:"قيمة تسارع الجاذبية الأرضية التقريبية بوحدة m/s²؟ (اكتب رقماً)",a:["9.8","10"],e:"تساوي تقريباً 9.8 m/s²، وتُقرَّب إلى 10 في كثير من التمارين."},
+{s:"اللغة العربية",t:"mcq",q:"في جملة «كتبَ الطالبُ الدرسَ»، الفاعل هو:",o:["الطالبُ","الدرسَ","كتبَ","لا يوجد فاعل"],a:0,e:"الطالبُ هو من قام بالفعل، وهو مرفوع."}
+];
+let S={prof:null,goal:120,plan:[],tasks:[],logs:[],ans:[],exams:[],marks:{},fired:{}},tab="h",edit=false,selSt=null;
+try{const r=JSON.parse(localStorage.getItem(K));if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
+S.marks=S.marks||{};S.plan=S.plan||[];S.tasks=S.tasks||[];S.logs=S.logs||[];S.ans=S.ans||[];S.exams=S.exams||[];S.fired=S.fired||{};
+const save=()=>{
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  scheduleCloudSave();
+};
+function scheduleCloudSave(){
+  if(!supabaseClient || !currentUser) return;
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(async()=>{
+    try{
+      const {error}=await supabaseClient.from("student_data").upsert(
+        {user_id:currentUser.id,payload:S,updated_at:new Date().toISOString()},
+        {onConflict:"user_id"}
+      );
+      if(error) console.error("Cloud save:",error.message);
+    }catch(e){console.error("Cloud save:",e)}
+  },900);
+}
+async function loadCloudData(){
+  if(!supabaseClient || !currentUser) return;
+  const {data,error}=await supabaseClient.from("student_data")
+    .select("payload").eq("user_id",currentUser.id).maybeSingle();
+  if(error){console.error("Cloud load:",error.message);return;}
+  if(data && data.payload && typeof data.payload==="object"){
+    S=Object.assign({prof:null,goal:120,plan:[],tasks:[],logs:[],ans:[],exams:[],marks:{},fired:{}},data.payload);
+    S.marks=S.marks||{};
+    try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  }else{
+    // ترحيل بيانات هذا المتصفح لأول مرة إلى حساب الطالب
+    scheduleCloudSave();
+  }
+}
+function authView(message=""){
+  $("nav").innerHTML="";
+  $("app").innerHTML=`<div class="card" style="max-width:460px;margin:28px auto">
+    <h2>مرحباً بك في دراستي</h2>
+    <p class="mut">أنشئ حساباً أو سجّل الدخول لحفظ تقدمك ومزامنته بين أجهزتك.</p>
+    <label for="authEmail">البريد الإلكتروني</label>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr">
+    <label for="authPass">كلمة المرور</label>
+    <input id="authPass" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل" dir="ltr">
+    <div class="f2">
+      <button class="btn" data-a="signup">إنشاء حساب</button>
+      <button class="btn o" data-a="login">تسجيل الدخول</button>
+    </div>
+    <p class="err" id="authMsg">${esc(message)}</p>
+    <small>الخطة الحالية: مجانية. لا تشارك كلمة مرورك مع أي شخص.</small>
+  </div>`;
+}
+async function handleAuth(action){
+  const email=$("authEmail").value.trim(),password=$("authPass").value;
+  const msg=$("authMsg");
+  if(!supabaseClient){msg.textContent="أكمل إعداد رابط ومفتاح Supabase داخل index.html أولاً.";return;}
+  if(!email || password.length<6){msg.textContent="أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.";return;}
+  msg.textContent="جارٍ الاتصال...";
+  const result=action==="signup"
+    ? await supabaseClient.auth.signUp({email,password})
+    : await supabaseClient.auth.signInWithPassword({email,password});
+  if(result.error){msg.textContent=result.error.message;return;}
+  if(action==="signup" && !result.data.session){
+    msg.textContent="تم إنشاء الحساب. افتح بريدك الإلكتروني لتأكيد الحساب، ثم سجّل الدخول.";
+    return;
+  }
+  currentUser=result.data.user;
+  await afterLogin();
+}
+async function afterLogin(){
+  await loadCloudData();
+  render();
+}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,"0");
+const ld=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ld(new Date());
+const dayIdx=d=>(d.getDay()+1)%7;
+const fm=m=>m>=60?Math.floor(m/60)+"س "+(m%60)+"د":m+"د";
+const sumMin=f=>S.logs.filter(f).reduce((s,l)=>s+l.m,0);
+function week(){const a=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);a.push(ld(d))}return a}
+function streak(){const set=new Set(S.logs.map(l=>l.d));const d=new Date();let n=0;if(!set.has(ld(d)))d.setDate(d.getDate()-1);while(set.has(ld(d))){n++;d.setDate(d.getDate()-1)}return n}
+function daysLeft(){const e=new Date(S.prof.date+"T00:00:00"),n=new Date();return Math.round((e-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+const sel=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
+
+let AC;document.addEventListener("click",()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}},{once:true});
+function beep(){try{if(AC){const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.12;o.start();o.stop(AC.currentTime+.5)}if(navigator.vibrate)navigator.vibrate(300)}catch(e){}}
+function notify(t){
+  $("tt").textContent=t;$("toast").style.display="block";clearTimeout(notify.h);notify.h=setTimeout(()=>$("toast").style.display="none",9000);beep();
+  try{if("Notification"in window&&Notification.permission==="granted")new Notification("دراستي",{body:t})}catch(e){}
+}
+
+/* المؤقت */
+let T={ph:"w",run:false,end:0,left:1800,acc:0,last:0,su:"الرياضيات",w:30,b:5};
+function flush(){const m=Math.floor(T.acc/6e4);if(m>=1){S.logs.push({d:today(),m,s:T.su});T.acc-=m*6e4;save()}}
+function paint(){const e=$("tm");if(e){e.textContent=pad(Math.floor(T.left/60))+":"+pad(T.left%60);$("tp").textContent=T.ph==="w"?"وقت الدراسة":"وقت الراحة"}}
+function tick(){
+  if(!T.run)return;
+  const n=Date.now();if(T.ph==="w")T.acc+=n-T.last;T.last=n;
+  T.left=Math.max(0,Math.round((T.end-n)/1000));paint();
+  if(T.left<=0){
+    if(T.ph==="w"){flush();notify("أحسنت! انتهت الجلسة، خذ راحة قصيرة.");T.ph="b";T.left=T.b*60;T.end=Date.now()+T.left*1000;T.last=Date.now()}
+    else{notify("انتهت الراحة. هيا إلى جلسة جديدة.");T.ph="w";T.left=T.w*60;T.run=false;render()}
+  }
+}
+setInterval(tick,500);
+/* تذكيرات المخطط */
+setInterval(()=>{
+  const n=new Date(),hm=pad(n.getHours())+":"+pad(n.getMinutes());
+  S.plan.filter(p=>p.day===dayIdx(n)&&p.time===hm).forEach(p=>{const k=today()+p.id;if(!S.fired[k]){S.fired[k]=1;save();notify("حان وقت "+p.su+" ("+p.dur+" دقيقة)")}});
+},20000);
+
+/* التمارين */
+let P={su:"all",list:null,i:0,score:0,res:null};
+const norm=s=>String(s).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[,،]/g,".").replace(/\s+/g,"");
+function answer(v){
+  const q=P.list[P.i];
+  const ok=q.t==="short"?q.a.map(norm).includes(norm(v)):String(v)===String(q.a);
+  P.res={ok};if(ok)P.score++;S.ans.push({s:q.s,ok,d:today()});save();render();
+}
+
+const V={
+setup:()=>{selSt=selSt||(S.prof&&S.prof.st)||null;return `<div class="card"><h2>لنبدأ</h2><label for="sn">اسمك</label><input id="sn" value="${esc(S.prof?S.prof.name:"")}"><label>الشعبة</label><div class="chips">${STR.map(s=>`<button data-a="st" data-v="${s}" aria-pressed="${s===selSt}">${s}</button>`).join("")}</div>${selSt==="تقني رياضي"?`<label for="tech">تخصص تقني رياضي</label><select id="tech">${TECH_OPTIONS.map(x=>`<option${x===(S.prof?.tech||TECH_OPTIONS[0])?" selected":""}>${x}</option>`).join("")}</select>`:""}${selSt==="لغات أجنبية"?`<label for="foreignLang">اللغة الأجنبية الثالثة</label><select id="foreignLang">${LANG_OPTIONS.map(x=>`<option${x===(S.prof?.foreignLang||LANG_OPTIONS[0])?" selected":""}>${x}</option>`).join("")}</select>`:""}<label for="sd">تاريخ امتحان البكالوريا</label><input id="sd" type="date" value="${S.prof?S.prof.date:""}"><button class="btn" data-a="saveprof">حفظ والمتابعة</button><span class="err" id="se"></span></div>`},
+
+h:()=>{
+  const d=daysLeft(),tm=sumMin(l=>l.d===today()),wk=week(),wm=sumMin(l=>wk.includes(l.d)),pc=Math.min(100,Math.round(tm*100/S.goal));
+  const tk=S.tasks.filter(t=>t.d===today()),pl=S.plan.filter(p=>p.day===dayIdx(new Date())).sort((a,b)=>a.time.localeCompare(b.time));
+  return `<p style="margin:0 0 10px"><b>أهلاً ${esc(S.prof.name)}</b> <small>شعبة ${esc(S.prof.st)}</small></p>
+<div class="hero">${d>0?`<b>${d}</b>يوماً على امتحان البكالوريا`:d===0?"<b>اليوم</b>موعد الامتحان، بالتوفيق!":"مضى الموعد الذي حدّدته. عدّل التاريخ من زر التعديل."}</div>
+<div class="st3"><div class="card"><small>اليوم</small><b>${fm(tm)}</b></div><div class="card"><small>هذا الأسبوع</small><b>${fm(wm)}</b></div><div class="card"><small>سلسلة الأيام</small><b>${streak()}</b></div></div>
+<div class="card"><div class="row" style="border:0;padding:0"><h3>هدف اليوم</h3><small>${fm(tm)} من ${fm(S.goal)}</small></div><div class="bar"><i style="width:${pc}%"></i></div><label for="gl">الهدف اليومي (دقيقة)</label><input id="gl" type="number" min="10" step="10" value="${S.goal}" data-a="goal"></div>
+<div class="card"><h2>جلسات اليوم</h2>${pl.map(p=>`<div class="row"><span>${p.time} — ${esc(p.su)}</span><small>${p.dur} د</small></div>`).join("")||'<small>لا جلسات مجدولة اليوم. أضفها من «المخطط».</small>'}</div>
+<div class="card"><h2>مهام اليوم</h2>${tk.map(t=>`<div class="row ${t.done?"done":""}"><label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)"><input type="checkbox" style="width:auto" data-a="tdone" data-id="${t.id}" ${t.done?"checked":""}><span>${esc(t.t)}</span></label><button class="x" data-a="tdel" data-id="${t.id}">حذف</button></div>`).join("")}<div class="f2" style="grid-template-columns:1fr auto;margin-top:8px"><input id="tn" placeholder="مهمة جديدة"><button class="btn" style="margin:0" data-a="tadd">إضافة</button></div></div>
+${coefficientTable()}<button class="btn o" data-a="edit">تعديل بياناتي</button>`},
+
+p:()=>`<div class="card"><h2>إضافة جلسة</h2><div class="f2"><div><label for="pd">اليوم</label><select id="pd">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join("")}</select></div><div><label for="pt">الوقت</label><input id="pt" type="time" value="18:00"></div></div><div class="f2"><div><label for="ps">المادة</label><select id="ps">${subjectsForCurrentStream().map(x=>`<option value="${esc(x)}">${esc(subjectOptionLabel(x))}</option>`).join("")}</select></div><div><label for="pu">المدة (دقيقة)</label><input id="pu" type="number" min="10" step="5" value="45"></div></div><button class="btn" data-a="padd">إضافة</button></div>
+<div class="card"><h2>جدولي الأسبوعي</h2>${DAYS.map((d,i)=>{const L=S.plan.filter(p=>p.day===i).sort((a,b)=>a.time.localeCompare(b.time));return L.length?`<div style="margin-top:8px"><b>${d}</b>${L.map(p=>`<div class="row"><span>${p.time} — ${esc(p.su)} <small>(${p.dur} د)</small></span><button class="x" data-a="pdel" data-id="${p.id}">حذف</button></div>`).join("")}</div>`:""}).join("")||'<small>لم تضف جلسات بعد.</small>'}</div>
+<div class="card"><h3>التنبيهات</h3><small>تعمل التنبيهات والصفحة مفتوحة. التذكير والتطبيق مغلق يحتاج تطبيق أندرويد.</small><br><button class="btn o" data-a="notif">تفعيل إشعارات المتصفح</button> <small id="ns"></small></div>`,
+
+t:()=>`<div class="card"><p class="mut" id="tp" style="text-align:center;margin:0"></p><div class="tm" id="tm"></div>
+<div class="ctl"><button class="btn" data-a="${T.run?"tpause":"tstart"}">${T.run?"إيقاف مؤقت":"ابدأ"}</button><button class="btn o" data-a="treset">إعادة</button><button class="btn r" data-a="focus">وضع التركيز</button></div>
+${T.run?"":`<div class="f2" style="margin-top:10px"><div><label for="tsu">المادة</label><select id="tsu" data-a="tsu">${subjectsForCurrentStream().map(x=>`<option value="${esc(x)}"${x===T.su?" selected":""}>${esc(subjectOptionLabel(x))}</option>`).join("")}</select></div><div><label for="tw">مدة جلسة الدراسة</label><select id="tw" data-a="tw">${durationOptions()}</select></div></div><label for="tb">مدة الراحة بعد الجلسة (دقيقة)</label><input id="tb" type="number" min="1" max="30" value="${T.b}" data-a="tb"></div>`}</div>
+<div class="card"><small>اختر مدة الجلسة من 30 دقيقة إلى 10 ساعات بزيادة 30 دقيقة كل مرة. يسجَّل وقت الدراسة تلقائياً في ساعاتك وسلسلة أيامك. وضع التركيز يخفي القوائم فقط، ولا يحجب التطبيقات الأخرى، فذلك يحتاج تطبيق أندرويد.</small></div>`,
+
+x:()=>{
+  if(P.list&&P.i>=P.list.length)return `<div class="card" style="text-align:center"><h2>انتهت الجلسة</h2><div class="tm" style="font-size:3rem">${P.score}/${P.list.length}</div><button class="btn" data-a="xstart">إعادة</button> <button class="btn o" data-a="xexit">عودة</button></div>`+stats();
+  if(P.list){const q=P.list[P.i],r=P.res;
+    const opts=q.t==="mcq"?q.o.map((o,i)=>`<button class="opt" data-a="ans" data-v="${i}" ${r?"disabled":""}>${esc(o)}</button>`).join(""):q.t==="tf"?`<button class="opt" data-a="ans" data-v="1" ${r?"disabled":""}>صح</button><button class="opt" data-a="ans" data-v="0" ${r?"disabled":""}>خطأ</button>`:`<input id="sa" placeholder="اكتب إجابتك" ${r?"disabled":""} style="margin-top:8px"><button class="btn" data-a="sans" ${r?"disabled":""}>تأكيد</button>`;
+    const cor=q.t==="mcq"?q.o[q.a]:q.t==="tf"?(q.a?"صح":"خطأ"):q.a[0];
+    return `<div class="card"><small>سؤال ${P.i+1} من ${P.list.length}، ${q.s}</small><h3 style="margin:6px 0">${esc(q.q)}</h3>${opts}${r?`<div class="fb ${r.ok?"ok":"no"}"><b>${r.ok?"إجابة صحيحة":"إجابة خاطئة"}</b><p>الإجابة الصحيحة: ${esc(cor)}</p><p>${esc(q.e)}</p></div><button class="btn" data-a="next">${P.i+1<P.list.length?"التالي":"النتيجة"}</button>`:""}</div>`}
+  return `<div class="card"><h2>تمارين وتصحيح فوري</h2><label for="xs">المادة</label><select id="xs"><option value="all">كل المواد</option>${[...new Set(Q.map(q=>q.s))].map(s=>`<option${s===P.su?" selected":""}>${s}</option>`).join("")}</select><button class="btn" data-a="xstart">ابدأ</button><p class="mut" style="font-size:.85rem;margin:10px 0 0">هذه تمارين توضيحية. يُضاف البنك الكامل بعد مراجعة الأساتذة.</p></div>`+stats();
+},
+
+e:()=>`<div class="card"><h2>المصادر الرسمية</h2>${OFF.map(([n,u,d])=>`<div class="row"><span><a class="lk" href="${u}" target="_blank" rel="noopener">${n}</a><br><small>${d}</small></span></div>`).join("")}<small>تحقق من هذه المواقع، ثم احفظ هنا رابط كل موضوع تجده مع مصدره.</small></div>
+<div class="card"><h2>إضافة موضوع إلى مكتبتي</h2><label for="et">العنوان</label><input id="et"><div class="f2"><div><label for="ey">السنة</label><input id="ey" type="number" min="2000" max="2100"></div><div><label for="es">المادة</label><select id="es">${subjectsForCurrentStream().map(x=>`<option value="${esc(x)}">${esc(subjectOptionLabel(x))}</option>`).join("")}</select></div></div><label for="eu">رابط الملف</label><input id="eu" type="url" placeholder="https://" dir="ltr"><label for="er">المصدر</label><input id="er" placeholder="مثال: موقع وزارة التربية"><button class="btn" data-a="eadd">حفظ</button><span class="err" id="ee"></span></div>
+<div class="card"><h2>مكتبتي</h2>${S.exams.map(x=>`<div class="row"><span><a class="lk" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><br><small>${esc(x.su)}${x.y?"، "+x.y:""}${x.r?"، المصدر: "+esc(x.r):""}</small></span><button class="x" data-a="edel" data-id="${x.id}">حذف</button></div>`).join("")||'<small>لا مواضيع محفوظة بعد.</small>'}</div>`
+};
+function stats(){
+  const m={};S.ans.forEach(a=>{(m[a.s]=m[a.s]||[0,0])[0]++;if(a.ok)m[a.s][1]++});
+  const k=Object.keys(m);if(!k.length)return "";
+  return `<div class="card"><h2>نقاط القوة والضعف</h2>${k.map(s=>{const p=Math.round(m[s][1]*100/m[s][0]);return `<div style="margin-top:8px"><div class="row" style="border:0;padding:0"><span>${s}</span><small>${p}% (${m[s][1]} من ${m[s][0]})</small></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join("")}</div>`;
+}
+
+function render(){
+  if(!S.prof){$("nav").innerHTML="";$("app").innerHTML=V.setup();return;}
+  $("nav").innerHTML=TABS.map(([k,n])=>`<button data-go="${k}" aria-pressed="${k===tab}">${n}</button>`).join("");
+  $("app").innerHTML=(!S.prof||edit)?V.setup():V[tab]();
+  if(currentUser){$("app").insertAdjacentHTML("afterbegin",`<div class="row" style="margin-bottom:10px"><small>مزامنة سحابية: ${esc(currentUser.email||"")}</small><button class="x" data-a="logout">تسجيل الخروج</button></div>`)}else{$("app").insertAdjacentHTML("afterbegin",`<div class="row" style="margin-bottom:10px"><small>يُحفظ تقدمك على هذا الجهاز</small><button class="x" data-a="cloud">ربط حساب سحابي</button></div>`)}
+  if(tab==="t"&&S.prof&&!edit){paint();if(document.body.classList.contains("focus"))$("app").insertAdjacentHTML("afterbegin",'<button class="btn o" data-a="unfocus" style="margin-bottom:12px">خروج من وضع التركيز</button>')}
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target,a=t.dataset.a,g=t.dataset.go;
+  if(g){tab=g;edit=false;P.list=null;render();return}
+  if(!a)return;
+  if(a==="cloud"){authView();return;}
+  if(a==="signup" || a==="login"){handleAuth(a);return;}
+  if(a==="logout"){if(supabaseClient)supabaseClient.auth.signOut();return;}
+  if(a==="mclear"){if(confirm("هل تريد مسح جميع العلامات؟")){S.marks={};save();render()}return;}
+  if(a==="tclose"){$("toast").style.display="none";return}
+  if(a==="st"){selSt=t.dataset.v;render();return}
+  if(a==="saveprof"){const n=$("sn").value.trim(),d=$("sd").value;if(!n||!selSt||!d){$("se").textContent="أدخل الاسم واختر الشعبة وتاريخ الامتحان.";return}S.prof={name:n,st:selSt,date:d,tech:$("tech")?.value||S.prof?.tech||TECH_OPTIONS[0],foreignLang:$("foreignLang")?.value||S.prof?.foreignLang||LANG_OPTIONS[0]};if(!subjectsForCurrentStream().includes(T.su))T.su=subjectsForCurrentStream()[0];edit=false;save();render();return}
+  if(a==="edit"){edit=true;render();return}
+  if(a==="tadd"){const v=$("tn").value.trim();if(v){S.tasks.push({id:uid(),t:v,d:today(),done:false});save();render()}return}
+  if(a==="tdel"){S.tasks=S.tasks.filter(x=>x.id!==t.dataset.id);save();render();return}
+  if(a==="padd"){S.plan.push({id:uid(),day:+$("pd").value,time:$("pt").value||"18:00",su:$("ps").value,dur:+$("pu").value||45});save();render();return}
+  if(a==="pdel"){S.plan=S.plan.filter(x=>x.id!==t.dataset.id);save();render();return}
+  if(a==="notif"){if("Notification"in window)Notification.requestPermission().then(p=>{$("ns").textContent=p==="granted"?"مفعّلة":"غير مسموح بها"});else $("ns").textContent="غير مدعومة في هذا المتصفح";return}
+  if(a==="tstart"){const n=Date.now();T.run=true;T.last=n;T.end=n+T.left*1000;render();return}
+  if(a==="tpause"){tick();T.run=false;flush();render();return}
+  if(a==="treset"){flush();T.run=false;T.ph="w";T.left=T.w*60;T.acc=0;render();return}
+  if(a==="focus"){document.body.classList.add("focus");render();return}
+  if(a==="unfocus"){document.body.classList.remove("focus");render();return}
+  if(a==="xstart"){const su=$("xs")?$("xs").value:P.su;P.su=su;P.list=Q.filter(q=>su==="all"||q.s===su);P.i=0;P.score=0;P.res=null;render();return}
+  if(a==="xexit"){P.list=null;render();return}
+  if(a==="ans"){if(!P.res)answer(t.dataset.v);return}
+  if(a==="sans"){if(!P.res&&$("sa").value.trim())answer($("sa").value);return}
+  if(a==="next"){P.i++;P.res=null;render();return}
+  if(a==="eadd"){const u=$("eu").value.trim(),n=$("et").value.trim();if(!n||!/^https?:\/\//i.test(u)){$("ee").textContent="أدخل العنوان ورابطاً يبدأ بـ https://";return}S.exams.unshift({id:uid(),t:n,y:+$("ey").value||"",su:$("es").value,u,r:$("er").value.trim()});save();render();return}
+  if(a==="edel"){S.exams=S.exams.filter(x=>x.id!==t.dataset.id);save();render();return}
+});
+document.addEventListener("change",e=>{
+  const t=e.target,a=t.dataset.a;if(!a)return;
+  if(t.dataset.mark!==undefined){const v=t.value;if(v===""){delete S.marks[t.dataset.mark]}else if(+v>=0&&+v<=20){S.marks[t.dataset.mark]=+v}else{t.value=S.marks[t.dataset.mark]??"";return}save();render();return;}
+  if(a==="tdone"){const x=S.tasks.find(k=>k.id===t.dataset.id);if(x){x.done=t.checked;save();render()}}
+  if(a==="goal"){S.goal=Math.max(10,+t.value||120);save();render()}
+  if(a==="tsu")T.su=t.value;
+  if(a==="tw"){T.w=Math.min(600,Math.max(30,+t.value||30));if(T.ph==="w"&&!T.run){T.left=T.w*60;paint()}}
+  if(a==="tb")T.b=Math.max(1,+t.value||5);
+});
+(async()=>{
+  if(supabaseClient){
+    const {data}=await supabaseClient.auth.getSession();
+    currentUser=data.session?.user||null;
+    supabaseClient.auth.onAuthStateChange((_event,session)=>{
+      currentUser=session?.user||null;
+      if(currentUser){setTimeout(()=>afterLogin(),0);}
+      else{render();}
+    });
+  }
+  render();
+})();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW:",e)));}</script>
+</body>
+</html>

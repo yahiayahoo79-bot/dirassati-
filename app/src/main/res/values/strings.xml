@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">دراستي</string>
+    <string name="focus_service_description">يمنع فتح التطبيقات التي اخترتها أثناء جلسة التركيز التي تبدأها بنفسك.</string>
+</resources>
